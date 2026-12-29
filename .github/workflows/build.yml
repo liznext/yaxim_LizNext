@@ -24,6 +24,11 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
 
+      - name: Setup Gradle 4.10.3
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '4.10.3'
+
       - name: Build Debug APK
         run: gradle assembleYaximDebug
         
