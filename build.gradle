@@ -161,7 +161,7 @@ play {
 }
 
 dependencies {
-	def SMACK_VERSION = "4.3.5-SNAPSHOT"
+	def SMACK_VERSION = "4.4.8"
 	// Google Push via FCM
 	playImplementation('com.google.firebase:firebase-messaging:17.3.4') {
 		exclude group: 'com.google.firebase', module: 'firebase-core'
@@ -186,7 +186,7 @@ dependencies {
 	//compile project("Smack:smack-im")
 	//// for Carbons, and other
 	//compile project("Smack:smack-experimental")
-	implementation 'org.jxmpp:jxmpp-jid:0.6.4'
+	implementation 'org.jxmpp:jxmpp-jid:1.0.3'
 	implementation "org.igniterealtime.smack:smack-android-extensions:$SMACK_VERSION"
 	implementation "org.igniterealtime.smack:smack-tcp:$SMACK_VERSION"
 	implementation "org.igniterealtime.smack:smack-im:$SMACK_VERSION"
