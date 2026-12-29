@@ -28,17 +28,19 @@ jobs:
           distribution: 'temurin'
           
       - name: Enable final R.id constants for AGP 8
-        run: echo "android.nonFinalResIds=false" >> gradle.properties
+        run: |
+          echo "android.nonFinalResIds=false" >> gradle.properties
+          echo "android.defaults.buildfeatures.aidl=true" >> gradle.properties
 
       - name: Build Debug APK with Gradle 8.13
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleYaximFreeDebug
+            ./gradlew assembleYaximFreeDebug --info
           else
             wget -q https://services.gradle.org/distributions/gradle-8.13-bin.zip
             unzip -q gradle-8.13-bin.zip
-            ./gradle-8.13/bin/gradle assembleYaximFreeDebug
+            ./gradle-8.13/bin/gradle assembleYaximFreeDebug --info
           fi
 
         
