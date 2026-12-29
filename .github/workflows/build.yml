@@ -31,7 +31,12 @@ jobs:
         run: |
           echo "android.nonFinalResIds=false" >> gradle.properties
           echo "android.defaults.buildfeatures.aidl=true" >> gradle.properties
-
+          
+      - name: Show original build.gradle dependencies
+        run: |
+          FIRST_COMMIT=$(git rev-list --max-parents=0 HEAD)
+          git show $FIRST_COMMIT:build.gradle | grep -E "smack|jxmpp|SMACK|minSdk|maven" -C 2
+          
       - name: Build Debug APK with Gradle 8.13
         run: |
           if [ -f "./gradlew" ]; then
