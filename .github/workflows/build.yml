@@ -27,7 +27,7 @@ jobs:
           else
             wget -q https://services.gradle.org/distributions/gradle-8.13-bin.zip
             unzip -q gradle-8.13-bin.zip
-            ./gradle-8.13/bin/gradle assembleYaximDebug
+            ./gradle-8.13/bin/gradle assembleYaximFreeDebug
           fi
 
         
