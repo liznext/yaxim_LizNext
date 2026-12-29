@@ -20,6 +20,8 @@ allprojects {
 		mavenLocal()
 		google()
 		mavenCentral()
+		maven { url 'https://igniterealtime.org/archiva/repository/maven/' }
+
 	}
 }
 
@@ -159,7 +161,7 @@ play {
 }
 
 dependencies {
-	def SMACK_VERSION = "4.3.5"
+	def SMACK_VERSION = "4.3.5-SNAPSHOT"
 	// Google Push via FCM
 	playImplementation('com.google.firebase:firebase-messaging:17.3.4') {
 		exclude group: 'com.google.firebase', module: 'firebase-core'
