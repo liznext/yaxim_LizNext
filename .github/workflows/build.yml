@@ -18,6 +18,8 @@ jobs:
           rm -rf MemorizingTrustManager MemorizingTrustManager-master
           unzip -q MemorizingTrustManager-master.zip
           mv MemorizingTrustManager-master MemorizingTrustManager
+          echo "android { namespace 'de.duenndns.ssl' }" >> MemorizingTrustManager/build.gradle
+
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
