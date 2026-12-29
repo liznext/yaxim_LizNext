@@ -12,6 +12,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        
+      - name: Unpack MemorizingTrustManager
+        run: |
+          rm -rf MemorizingTrustManager MemorizingTrustManager-master
+          unzip -q MemorizingTrustManager-master.zip
+          mv MemorizingTrustManager-master MemorizingTrustManager
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -23,7 +29,7 @@ jobs:
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleYaximDebug
+            ./gradlew assembleYaximFreeDebug
           else
             wget -q https://services.gradle.org/distributions/gradle-8.13-bin.zip
             unzip -q gradle-8.13-bin.zip
