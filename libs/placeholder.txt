@@ -1,0 +1,6 @@
+ShortcutBadger-1.1.22.aar
+jxmpp-jid-0.7.0.jar
+• smack-android-extensions.jar
+• smack-tcp.jar
+• smack-im.jar
+• smack-experimental.jar
