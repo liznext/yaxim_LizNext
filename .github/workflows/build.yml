@@ -26,6 +26,9 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+          
+      - name: Enable final R.id constants for AGP 8
+        run: echo "android.nonFinalResIds=false" >> gradle.properties
 
       - name: Build Debug APK with Gradle 8.13
         run: |
