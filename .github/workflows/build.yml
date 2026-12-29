@@ -13,13 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fix git:// protocol and init submodules
+      - name: Clone MemorizingTrustManager directly
         run: |
-          git config --global url."https://github.com".insteadOf "git://github.com"
-          git submodule sync --recursive
-          git submodule update --init --recursive
-
-
+          rm -rf MemorizingTrustManager
+          git clone --depth 1 https://github.com/ge0rg/MemorizingTrustManager.git MemorizingTrustManager
+          
       - name: Set up JDK 11
         uses: actions/setup-java@v4
         with:
