@@ -95,7 +95,7 @@ public class EntityInfo {
 				//RoomInfo ri = new RoomInfo(di);30122026
 				java.lang.reflect.Constructor<RoomInfo> c = RoomInfo.class.getDeclaredConstructor(DiscoverInfo.class);//30122026
 				c.setAccessible(true);//30122026
-				RoomInfo ri = c.newInstance(di);/30122026
+				RoomInfo ri = c.newInstance(di);//30122026
 
 				ei.name = ri.getName();
 				ei.status = ri.getDescription();
