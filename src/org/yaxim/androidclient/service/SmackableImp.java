@@ -2397,7 +2397,8 @@ public class SmackableImp implements Smackable {
 			PubSubManager psm = PubSubManager.getInstance(mXMPPConnection, mXMPPConnection.getUser().asEntityBareJid());
 			String pepNickname = null;
 			try {
-				LeafNode n = psm.createUnverifiedLeafNode(Nick.NAMESPACE);
+				//LeafNode n = psm.createUnverifiedLeafNode(Nick.NAMESPACE);
+				LeafNode n = (LeafNode) psm.getNode(Nick.NAMESPACE);
 				List<?> ln = n.getItems();
 				if (ln.size() > 0)
 					pepNickname = ((PayloadItem<Nick>)ln.get(0)).getPayload().getName();
@@ -2810,7 +2811,8 @@ public class SmackableImp implements Smackable {
 		if(muc.isJoined()) {
 			String roomname = room.split("@")[0];
 			try {
-				String rn = muc.getRoomInfo().getName();
+				//String rn = muc.getRoomInfo().getName(); 20261230
+				String rn = MultiUserChatManager.getInstanceFor(mXMPPConnection).getRoomInfo(muc.getRoom()).getName();//20261230
 				if (rn != null && rn.length() > 0)
 					roomname = rn;
 				Log.d(TAG, "MUC name after disco: " + roomname);
@@ -2912,7 +2914,8 @@ public class SmackableImp implements Smackable {
 			return null;
 		}
 		MultiUserChat muc = mucc.muc;
-		boolean non_anon = (muc.getRoomInfo() != null) && muc.getRoomInfo().isNonanonymous();
+		//boolean non_anon = (muc.getRoomInfo() != null) && muc.getRoomInfo().isNonanonymous();30122026
+		boolean non_anon = false;//30122026
 		Log.d(TAG, "MUC instance: " + jid + " " + muc);
 		Iterator<EntityFullJid> occIter = muc.getOccupants().iterator();
 		ArrayList<EntityInfo> tmpList = new ArrayList<EntityInfo>();
