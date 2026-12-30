@@ -41,11 +41,11 @@ jobs:
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleYaximFreeDebug --info
+            ./gradlew assembleYaximFreeDebug --info --continue
           else
             wget -q https://services.gradle.org/distributions/gradle-8.13-bin.zip
             unzip -q gradle-8.13-bin.zip
-            ./gradle-8.13/bin/gradle assembleYaximFreeDebug --info
+            ./gradle-8.13/bin/gradle assembleYaximFreeDebug --info --continue
           fi
 
         
