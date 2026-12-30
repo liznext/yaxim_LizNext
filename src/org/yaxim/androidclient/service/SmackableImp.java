@@ -251,7 +251,6 @@ public class SmackableImp implements Smackable {
 			throw new YaximXMPPException("Invalid server name", e);
 		}
 		//cb.setLanguage(Locale.getDefault());30122026
-		cb.setLanguage(Locale.getDefault().getLanguage());//30122026
 		cb.setSendPresence(false);
 		cb.setCompressionEnabled(false); // disable for now
 		SmackConfiguration.DEBUG = mConfig.smackdebug;
